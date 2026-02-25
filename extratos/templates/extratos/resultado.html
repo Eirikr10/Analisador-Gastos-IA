@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Financeiro</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/chartjs.css' %}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Análise Concluída</h1>
+            <a href="{% url 'processar_extrato' %}" class="btn-upload" style="width: auto; text-decoration: none;">Novo Arquivo</a>
+        </div>
+        
+        <div class="cards">
+            <div class="card bg-green">Receitas<br>R$ {{ total_receitas|floatformat:"2g" }}</div>
+            <div class="card bg-red">Despesas<br>R$ {{ total_despesas|floatformat:"2g" }}</div>
+            <div class="card bg-blue">Saldo Líquido<br>R$ {{ saldo_liquido|floatformat:"2g" }}</div>
+        </div>
+
+        <div class="insights-box">
+            <h3 style="margin-top: 0; color: var(--text-main);">💡 Recomendações da IA</h3>
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-main); line-height: 1.6;">
+                {% for insight in insights %}
+                    <li>{{ insight }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="dashboard-row">
+            <div class="chart-container">
+                <canvas id="meuGrafico"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in resultados %}
+                            <tr>
+                                <td>{{ item.descricao }}</td>
+                                <td><strong>{{ item.categoria }}</strong></td>
+                                <td style="color: {% if item.valor > 0 %}#2ecc71{% else %}#e74c3c{% endif %}; font-weight: bold;">
+                                    R$ {{ item.valor|floatformat:"2g" }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {{ labels_grafico|json_script:"labelsData" }}
+    {{ valores_grafico|json_script:"valoresData" }}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/resultado.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.env
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+extrato_teste.csv
+extrato_gigante.csv

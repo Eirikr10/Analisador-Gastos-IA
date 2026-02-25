@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Analisador de Gastos IA</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="upload-card">
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        
+        <h1>Analisador IA</h1>
+        <p class="subtitle">Identifique padrões ocultos no seu extrato bancário</p>
+        
+        {% if erro %}
+            <div class="error">{{ erro }}</div>
+        {% endif %}
+
+        <div id="jsError" class="error" style="display: none;">Selecione um arquivo primeiro.</div>
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <label class="file-drop-area" id="dropArea">
+                <span style="color: var(--drop-border); font-weight: bold; font-size: 18px;">📄 Solte o Extrato (.csv) Aqui</span>
+                <br>
+                <span style="color: var(--text-sub); font-size: 13px; margin-top: 10px; display: inline-block;">ou clique para buscar no computador</span>
+                <input type="file" name="documento" accept=".csv" required id="fileInput">
+            </label>
+            
+            <div class="file-name" id="fileName">Nenhum arquivo selecionado</div>
+            
+            <button type="submit" class="btn-upload">Gerar Relatório Inteligente</button>
+
+            <div id="loadingScreen">
+                <div class="loader"></div>
+                <p style="color: var(--text-main); font-weight: bold;">A IA está analisando seus dados...</p>
+                <p style="color: var(--text-sub); font-size: 13px;">Isso pode levar alguns segundos dependendo do tamanho do arquivo.</p>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="{% static 'js/upload.js' %}"></script>
+</body>
+</html>
